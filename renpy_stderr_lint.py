@@ -17,9 +17,9 @@ def lint(file_name: str) -> int:
         lines = file.readlines()
 
         for line in lines:
-            for error_pattern in patterns:
+            for error_name, error_pattern in patterns.items():
                 if re.findall(error_pattern, line):
-                    print(line.strip())
+                    print(f"[{error_name}] {line.strip()}")
                     number_of_errors += 1
 
     return number_of_errors
@@ -32,7 +32,5 @@ if __name__ == '__main__':
     filename = args.filename
     errors_count = lint(filename)
 
-    if errors_count > 0:
-        sys.exit(errors_count)
-    else:
-        sys.exit(0)
+    sys.exit(1 if errors_count > 0 else 0)
+        
