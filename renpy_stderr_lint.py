@@ -29,7 +29,8 @@ if __name__ == '__main__':
     parser.add_argument('filename')
     args = parser.parse_args()
 
-    errors_count = lint(args.filename())
+    filename = args.filename
+    errors_count = lint(filename)
 
     if errors_count > 0:
         sys.exit(errors_count)
